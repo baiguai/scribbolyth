@@ -1,0 +1,13 @@
+Export/save as a Scribbolyth document.
+
+Command line:
+:x <path>
+
+Depending on context, saves the document as a Scribbolyth file or exports the selected node and its
+children as a Scribbolyth file.
+
+If a directory path is provided, the command prompt/browser flow lets you choose a filename.
+
+Related:
+- `:w` saves the current document.
+- `:X` exports to standalone HTML.

@@ -1,9 +1,13 @@
-The currently selected node (and all of its child nodes) can be exported as a stand alone Scribboleth .html file using the command input using
+Save/export as a Scribbolyth file.
 
-:X
+Command line:
+:x <path>
 
-(notice it is not capitalized).
+Saves as a Scribbolyth file, or exports the selected node and its children as a Scribbolyth file
+(depending on current selection/context).
 
-Note:
-In the file browser, directories can be bookmarked using: m
-To access bookmarked directories use: `
+Examples:
+:x /tmp/notes.sly
+:x /tmp/
+
+When given a directory, use the prompt/browser flow to complete the filename.

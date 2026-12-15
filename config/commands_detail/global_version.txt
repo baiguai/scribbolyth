@@ -1,3 +1,7 @@
-The Scribbolyth version can be viewed using the command input:
+Show the Scribbolyth version.
 
+Command line:
 :version
+
+Displays the application version in the status/command area.
+Useful for bug reports and verifying which build is running.

@@ -1,1 +1,8 @@
-Deletes the currently selected node, as well as any child nodes that it contains, recursively. If no node is selected this has no effect.
+Delete the currently selected node.
+
+Deletes the selected node and all of its child nodes.
+Use with care, as this removes the entire subtree.
+
+Notes:
+- This operation affects the tree structure. Save the document (`w` in TREE mode or `:w`) if you want to persist changes.
+- Undo may be available depending on the editor state (`u`).

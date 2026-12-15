@@ -1,1 +1,9 @@
-Enters INSERT mode on the block selection, at the start of the lines, entered text is applied to the block selection upon hitting Escape.
+Insert text at the start of a block selection.
+
+Enters block insert mode at the left edge of the rectangular selection.
+Text you type is applied to all selected lines at the block start when you press `Esc`.
+
+Workflow:
+1. Select a block with `Ctrl+V` and movement keys.
+2. Press `I`, type text.
+3. Press `Esc` to apply to all block lines.

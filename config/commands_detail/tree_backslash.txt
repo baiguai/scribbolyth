@@ -1,2 +1,7 @@
-This search dialog functions exactly like the standard search, however upon hitting Enter it creates a 'search results' node.
-If no node is currently selected this is created as a root node. Otherwise it is created as a child of the currently selected node.
+Search the tree and collect matches into a results node.
+
+Like tree `/` search, but creates a node containing the search results when you confirm.
+Useful for saving a set of matches to revisit.
+
+Related:
+- `/` normal tree search.

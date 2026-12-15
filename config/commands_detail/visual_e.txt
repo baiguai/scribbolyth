@@ -1,3 +1,7 @@
-Extends the selection to the end of the word the cursor is currently within, words are identified by the spaces that surround them.
+Extend selection to the end of a word.
+
+Moves the selection boundary to the end of the current/next word.
 
 [count] [key binding] - repeats the action.
+
+Related: `w` and `b`.

@@ -1,5 +1,11 @@
-The currently selected node can be exported as a .txt file using the command input using :export_note_txt
+Export the current note as a plain text file.
 
-Note:
-In the file browser, directories can be bookmarked using: m
-To access bookmarked directories use: `
+Command line:
+:export_note_txt <path>
+
+Exports the currently selected node's note/content to a `.txt` file.
+If a directory is given, the file browser/export prompt flow can be used to choose a destination.
+
+Related:
+- `:export_tree_txt` exports a tree branch.
+- TREE mode `t` prompts for note text export.

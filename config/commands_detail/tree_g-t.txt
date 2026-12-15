@@ -1,1 +1,8 @@
-This key binding toggles between the two most recently opened or saved as files (in the recent files list)
+Toggle to the previously opened file.
+
+Switches between the two most recently opened/saved-as files (MRU toggle).
+Useful for quick back-and-forth editing between two documents.
+
+Notes:
+- Requires recent file history to be available.
+- Use `O` to open the recents dialog.

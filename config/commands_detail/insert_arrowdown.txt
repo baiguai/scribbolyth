@@ -1,0 +1,4 @@
+Move the cursor down one line while remaining in INSERT mode.
+
+Lets you reposition without leaving INSERT mode.
+For NORMAL mode movement, press `Esc` then use `j`.

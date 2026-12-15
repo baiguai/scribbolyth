@@ -1,1 +1,9 @@
-Text replace is done in the command input.
+Replace text within the visual selection.
+
+Command line: `:replace <old>/<new>` (prompted)
+
+Opens the command line prefilled with `:replace `.
+When used from VISUAL mode, the replacement is scoped to the selected text.
+
+Example:
+:replace old/new

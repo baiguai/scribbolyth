@@ -1,10 +1,17 @@
-Displaying the recent files dialog can be done using the O key binding (note that it is capitalized), or by manually using:
+Show recent files.
 
+Command line:
 :O
 
-within the command input and hitting Enter or tab to populate the path, then hitting Enter.
+Opens the recents dialog so you can pick a previously opened/saved document.
 
-Note:
-If there are unsaved changes you will need to save these or use:
+Dialog keys (typical):
+- `j/k` or arrows: move
+- `Enter`: open
+- `/`: filter
+- `D`: remove entry
+- `Esc`: close
 
-:O!
+Related:
+- `:O!` opens recents in force mode.
+- TREE mode `O` also opens recents.

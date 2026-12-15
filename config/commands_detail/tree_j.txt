@@ -1,3 +1,7 @@
-Moves the cursor down within the current node's contents.
+Move selection down in the tree.
+
+Moves to the next visible node in the tree view.
 
 [count] [key binding] - repeats the action.
+
+Related: `k` moves up.

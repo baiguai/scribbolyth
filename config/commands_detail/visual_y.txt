@@ -1,0 +1,4 @@
+Copy (yank) the current visual selection to the clipboard.
+
+After yanking, the selection can be pasted with `p` (NORMAL or VISUAL mode).
+The selection remains based on the current visual range when the command runs.

@@ -1,11 +1,14 @@
-Basic calculations can be performed using the command input using
+Evaluate an arithmetic expression.
 
-:calc
+Command line:
+:calc <expression>
 
-These include simple arithmetic like:
+Evaluates a basic arithmetic expression and shows the result.
 
-24/4
+Examples:
+:calc 24/4
+:calc 18*3
+:calc (2+3)*4
 
-or:
-
-18*3
+Notes:
+- Useful for quick calculations without leaving the editor.

@@ -1,0 +1,3 @@
+Delete the selected block.
+
+Alias for block delete (`d`) in VISUAL BLOCK mode. Removes the rectangular selection across lines.

@@ -1,3 +1,7 @@
-Outdents the selected lines by one tab (four spaces).
+Outdent the selected lines.
+
+Removes one indentation level (tab/four spaces, per editor behavior) from each selected line.
 
 [count] [key binding] - repeats the action.
+
+Related: `>` indents.

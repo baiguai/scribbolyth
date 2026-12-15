@@ -1,1 +1,12 @@
-Displays the command input pre-populated with the :replace command. To replace text within the current node's contents enter the existing text, followed by '/' then the text to replace it with.
+Replace text in the current node.
+
+Command line: `:replace <old>/<new>` (prompted)
+
+Opens the command line prefilled with `:replace `.
+Provide arguments in the form `old/new` to replace matches in the current node's content.
+
+Example:
+:replace foo/bar
+
+Notes:
+- In VISUAL mode, replace applies to the selection (see visual `R`).

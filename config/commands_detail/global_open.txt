@@ -1,5 +1,15 @@
-:open (or :o for short) in the command input can be done manually, using the : key binding.
+Open a file.
 
-Note:
-In the file browser, directories can be bookmarked using: m
-To access bookmarked directories use: `
+Command line:
+:open <path>
+
+Opens a document from disk. If invoked with a directory path (or via prompt completion), the file
+browser can be used to select a file.
+
+Tips:
+- Use Tab for path completion.
+- In the file browser: `j/k` move, `l`/Enter open dir, `h` up, `/` filter, `m` bookmark dir, `` ` `` show bookmarks.
+
+Related:
+- `:o` is the short alias.
+- `:o!` forces open.

@@ -1,1 +1,7 @@
-Deletes the word that the cursor is currently sittin within.
+Delete the inner word under the cursor.
+
+Deletes the word the cursor is currently on (without requiring a separate motion).
+Useful for quickly replacing a single word.
+
+Example:
+Place cursor inside "example" and press `d i w` to remove just that word.

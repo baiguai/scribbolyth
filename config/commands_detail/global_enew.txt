@@ -1,7 +1,9 @@
-A new document can be created the command input:
+Create a new empty document.
 
+Command line:
 :enew
 
-Note: If there are unsaved changes, you will need to either save those or use:
+Starts a new document. If there are unsaved changes, prefer saving first. To discard changes and
+force creation of a new document, use `:enew!`.
 
-:enew!
+Alias: `:n`

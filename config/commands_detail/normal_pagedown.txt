@@ -1,0 +1,6 @@
+Scroll the cursor down by 10 lines.
+
+Moves down quickly through long notes without leaving NORMAL mode.
+
+Related:
+- `PageUp` scrolls up 10 lines.

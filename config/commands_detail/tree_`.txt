@@ -1,1 +1,10 @@
-Displays the bookmarks dialog and the list of stored node and line-level bookmarks.
+Show bookmarks.
+
+Command line: `:bookmarks`
+
+Opens the bookmarks dialog listing saved node/line bookmarks.
+Select a bookmark and press Enter to jump to it.
+
+Related:
+- `m` creates a bookmark for the current node.
+- In NORMAL mode, `M` can bookmark the node under the cursor context (see normal binding).

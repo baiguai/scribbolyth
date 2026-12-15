@@ -1,2 +1,7 @@
-Bookmarks the currently selected node.
-This is a node bookmark, so it will simply select the node when invoked.
+Bookmark the currently selected node.
+
+Creates a bookmark for the current node so you can return to it later from the bookmarks dialog (`\``).
+
+Related:
+- `M` (NORMAL mode) bookmarks the node under the cursor context.
+- `` ` `` opens bookmarks.

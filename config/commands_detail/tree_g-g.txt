@@ -1,1 +1,7 @@
-Moves the node selection to the top-most node within the tree.
+Jump to the first node in the tree.
+
+In TREE mode, `g g` moves the selection to the top-most node.
+Press `g` twice.
+
+Related:
+- `G` jumps to the last node.

@@ -1,0 +1,4 @@
+Move the cursor up one line in the current node's text.
+
+This is the arrow-key equivalent of `k` in NORMAL mode.
+Use this when you prefer arrow keys over Vim-style motion keys.

@@ -1,1 +1,12 @@
-Create a new node as a child node of the currently selected node. If no node is selected (accomplished by hitting Escape when in TREE mode), it is created as a root level node.
+Create a new child node under the currently selected node.
+
+Command line: `:create_child <name>` (prompted)
+
+Behavior:
+- If a node is selected, the new node is created as its child.
+- If no node is selected, the new node is created as a root/top-level node.
+- The key binding opens the command line prefilled with `:create_child ` so you can type the name.
+
+Related:
+- `a` creates a sibling/root node (`:create_node`).
+- `R` renames a node.

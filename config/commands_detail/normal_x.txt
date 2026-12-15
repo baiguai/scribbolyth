@@ -1,3 +1,9 @@
-Deletes a single character, where the cursor is located within the current node's contents.
+Delete the character under the cursor.
 
-[count] [key binding] - repeats the action.
+Removes a single character at the cursor position in NORMAL mode.
+
+[count] behavior depends on implementation; commonly used as a single-character delete.
+
+Related:
+- `d d` deletes a whole line.
+- `D` deletes to end of line.

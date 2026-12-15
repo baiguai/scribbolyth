@@ -1,3 +1,5 @@
-Selects the word that the cursor is within, as identified by the spaces that surround it.
+Select the inner word.
 
-[count] [key binding] - repeats the action.
+Selects the word under the cursor as a text object (word boundaries determined by whitespace/punctuation rules).
+
+Useful for quickly selecting a word to yank, delete, or replace.

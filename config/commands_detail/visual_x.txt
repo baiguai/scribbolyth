@@ -1,0 +1,7 @@
+Cut the current visual selection.
+
+Deletes the selected text and copies it to the clipboard so it can be pasted with `p`.
+
+Related:
+- `y` copies without deleting.
+- `d` deletes selection.

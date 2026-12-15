@@ -1,1 +1,7 @@
-Enters INSERT mode with the cursor placed before the current location in the node's contents.
+Enter INSERT mode before the cursor.
+
+Switches from NORMAL mode to INSERT mode at the current cursor position.
+Type to insert text, then press `Esc` to return to NORMAL mode.
+
+Related:
+- `a` enters INSERT mode after the cursor.

@@ -1,7 +1,10 @@
-The undo dialog can be displayed using the u key binding or by entering:
+Undo the last change.
 
-:u
+Command line:
+:undo
 
-in the command input.
+Reverts the most recent undoable change in the current editing context.
 
-The Undo dialog allows you to browse the list of undos that you can roll back to.
+Related:
+- NORMAL mode `u` also triggers undo.
+- TREE mode `u` also triggers undo.

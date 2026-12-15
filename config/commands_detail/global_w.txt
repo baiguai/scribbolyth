@@ -1,3 +1,11 @@
-The current document can be saved using the w key binding when in TREE mode, or from within the command input using:
+Save the current document.
 
+Command line:
 :w
+
+Saves the currently open document to disk.
+
+Related:
+- `w` in TREE mode also saves.
+- `:x` exports/saves as a Scribbolyth file depending on context.
+- `:X` exports to HTML.

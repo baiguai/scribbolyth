@@ -1,0 +1,3 @@
+Yank (copy) the selected block.
+
+Copies the rectangular selection to the clipboard. Paste with `p`; block shape is preserved.

@@ -1,3 +1,8 @@
-Moves the current line of text down within the currently selected node's contents.
+Move the current line down.
+
+Swaps/moves the current text line downward within the node content.
 
 [count] [key binding] - repeats the action.
+
+Related:
+- `K` moves the current line up.

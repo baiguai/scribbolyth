@@ -1,1 +1,12 @@
-Displays the search dialog. This searches across all of the nodes in the document.
+Search the tree.
+
+Opens the search prompt (`/`) to find nodes in the document.
+The search matches against node titles (and may support query prefixes as configured by the search dialog).
+
+Usage:
+- Type a query and press Enter to jump to the first match.
+- Use `n` to move to the next match after a search.
+
+Related:
+- `\` searches and collects results into a new results node.
+- `:noh` clears search highlighting.

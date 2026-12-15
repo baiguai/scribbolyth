@@ -1,0 +1,7 @@
+Clear the current search highlight.
+
+Command line:
+:noh
+
+Use this after a search (`/`, `*`, tree search, etc.) when you want to remove match highlighting
+but keep the cursor where it is.

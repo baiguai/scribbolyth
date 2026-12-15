@@ -1,5 +1,10 @@
-The currently selected node and all of its child nodes can be exported as a .txt file using the command input using :export_tree_txt
+Export the current tree branch as a plain text file.
 
-Note:
-In the file browser, directories can be bookmarked using: m
-To access bookmarked directories use: `
+Command line:
+:export_tree_txt <path>
+
+Exports the selected node and its subtree as a text representation to a `.txt` file.
+
+Related:
+- `:export_note_txt` exports only the current note.
+- TREE mode `T` prompts for tree export.

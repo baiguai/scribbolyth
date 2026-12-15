@@ -1,1 +1,8 @@
-Moves the cursor to the first position in the first line of text within the currently selected node's contents.
+Jump to the start of the current node's text.
+
+Moves the cursor to the first position in the document.
+
+Press `g` twice.
+
+Related:
+- `G` jumps to the end of the document.

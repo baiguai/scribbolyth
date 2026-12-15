@@ -1,0 +1,4 @@
+Move the cursor to the previous word boundary while in INSERT mode.
+
+Word-wise left movement for quick edits without leaving INSERT mode.
+Related: `Ctrl+ArrowRight` moves to the next word.

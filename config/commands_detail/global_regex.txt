@@ -1,6 +1,8 @@
-Using :regex in the command input will display the REGEX cheat sheet.
-The contents of this dialog are driven by the:
+Show the regular expression cheat sheet.
 
-./config/regex.conf
+Command line:
+:regex
 
-configuration file.
+Opens a dialog with a quick reference for regular expressions supported/used by search features.
+
+Useful when building `r:` regex searches in the search dialog.

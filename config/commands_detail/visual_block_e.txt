@@ -1,3 +1,5 @@
-Extends the block selection to the end of the word the cursor is currently within, words are identified by the spaces that surround them.
+Move block edge to the end of the word.
+
+Extends/moves the rectangular selection to the end of the current/next word.
 
 [count] [key binding] - repeats the action.

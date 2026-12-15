@@ -1,1 +1,7 @@
-Toggle the expanded state of the current node, if it contains child nodes.
+Open/toggle the selected node in the tree.
+
+If the selected node has children, pressing Enter toggles its expanded/collapsed state.
+This lets you quickly explore or fold branches without leaving the tree.
+
+Notes:
+- Use `l` to expand and `h` to collapse when you want directional control.
