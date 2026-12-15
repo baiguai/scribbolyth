@@ -1,1 +1,8 @@
-Adds bullets (* ) to the beginning of all of the selected lines of text.
+Add bullets to selected lines.
+
+Prefixes each selected line with a bullet marker (`* `), creating a simple bullet list.
+Applied to the lines covered by the visual selection.
+
+Related:
+- `#` numbers selected lines.
+- `>` / `<` indent/outdent selected lines.

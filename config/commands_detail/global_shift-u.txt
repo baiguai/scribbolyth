@@ -1,5 +1,12 @@
-A Scribboleth .html document can be imported using the command input using :U (note that it is capitalized).
+Import from an HTML file.
 
-Note:
-In the file browser, directories can be bookmarked using: m
-To access bookmarked directories use: `
+Command line:
+:U <path>
+
+Imports a standalone Scribboleth/Scribbolyth HTML document into the app.
+
+If a directory is given, the file browser opens so you can select the file.
+
+Notes:
+- Path prompts support Tab completion.
+- In the file browser, bookmark directories with `m` and access with `` ` ``.

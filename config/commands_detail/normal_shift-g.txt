@@ -1,1 +1,6 @@
-Moves the cursor to the end of the current node's contents.
+Jump to the end of the current node's text.
+
+Moves the cursor to the last line/position of the document content in the editor.
+
+Related:
+- `g g` jumps to the start of the document.

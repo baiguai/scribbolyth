@@ -1,3 +1,9 @@
-A new document can be created, even if there are unsaved changes to the current document using the command input:
+Create a new empty document, discarding unsaved changes.
 
+Command line:
 :n!
+
+This is the force variant of `:n` / `:enew`. It starts a new document even when the current document
+has unsaved changes.
+
+Use `:n` if you want the safe behavior that respects unsaved changes.

@@ -1,8 +1,12 @@
-File open is done via the command input. Using the 'o' keybinding displays the command input and auto-populates it with :o
+Open a file.
 
-If you have unsaved changes you will either need to save them or use:
-:o!
+Command line:
+:o <path>
+:open <path>
 
-Note:
-In the file browser, directories can be bookmarked using: m
-To access bookmarked directories use: `
+Opens a Scribbolyth document from the given path. You can also use the file browser by entering a
+directory path and using Tab completion.
+
+Notes:
+- `:o!` forces opening even with unsaved changes.
+- In the file browser, bookmark directories with `m` and access them with `` ` ``.

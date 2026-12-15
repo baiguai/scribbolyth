@@ -1,2 +1,7 @@
-In INSERT mode text isn't selectable, but using this allows you to cut the line of text the cursor is currently on.
-To copy individual characters, words, or selections of text, enter VISUAL mode.
+Cut the current line while in INSERT mode.
+
+Since text selection is not available in INSERT mode, this cuts the entire line the cursor is on.
+The cut line can be pasted with `Ctrl+V` (INSERT) or `p` (NORMAL/VISUAL).
+
+Related:
+- `Ctrl+C` copies the current line.

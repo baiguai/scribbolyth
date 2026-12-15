@@ -1,0 +1,3 @@
+Extend the character selection left by one character.
+
+Arrow-key equivalent of `h` in VISUAL mode.

@@ -1,0 +1,4 @@
+Delete the character before the cursor in NORMAL mode.
+
+This behaves like a backspace edit while staying in NORMAL mode.
+If you want to insert text, use `i` or `a` to enter INSERT mode.

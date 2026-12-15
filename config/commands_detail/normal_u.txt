@@ -1,2 +1,8 @@
-This key binding displays the undo dialog, allowing you to navigate through the various changes you have made since selecting the current node. To apply the historical entry you are on hit Enter.
-Escape closes this dialog.
+Open undo/history for the current node.
+
+Displays the undo dialog for changes made in the currently selected node.
+Navigate through history entries and press Enter to apply/restore that state.
+
+Notes:
+- Undo history is scoped to the current node context.
+- If you switch nodes, undo history behavior may reset depending on implementation.

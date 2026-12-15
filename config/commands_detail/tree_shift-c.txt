@@ -1,1 +1,8 @@
-Collapse all of the nodes within the tree that contain child nodes, recursively.
+Collapse all nodes in the entire tree.
+
+Recursively collapses every expandable node, giving you a compact top-level view.
+Useful for resetting the tree view after deep exploration.
+
+Related:
+- `E` expands all nodes.
+- `h`/`l` collapse/expand the selected node.

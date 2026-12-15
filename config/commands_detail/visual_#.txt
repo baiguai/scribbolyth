@@ -1,1 +1,9 @@
-Adds numbers (#. ) (or updates any existing #. at the beginning of the lines of text) to the beginning of all of the selected lines of text.
+Number the selected lines.
+
+Prefixes selected lines with numbered markers (`1. `, `2. `, etc.) or updates existing numbering
+as supported by the formatter.
+
+Useful for turning a block of lines into an ordered list.
+
+Related:
+- `*` adds bullets.

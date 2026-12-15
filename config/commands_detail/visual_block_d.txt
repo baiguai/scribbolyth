@@ -1,0 +1,4 @@
+Delete the selected block (rectangular selection).
+
+Removes the block text across all lines in the selection.
+The block is copied/handled as a block operation; use `y` first if you need to copy.

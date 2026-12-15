@@ -1,3 +1,7 @@
-Moves the cursor left within the currently selected node's contents.
+Move the cursor left one character.
+
+Moves within the current node's text in NORMAL mode.
 
 [count] [key binding] - repeats the action.
+
+Related: `j/k/l` for down/up/right movement.

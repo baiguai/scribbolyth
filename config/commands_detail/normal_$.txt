@@ -1,1 +1,7 @@
-Moves the cursor to the end of the currently selected line within the current node's contents.
+Move cursor to the end of the current line.
+
+Jumps to the last position on the current line.
+
+Related:
+- `0` moves to line start.
+- `End` also moves to line end.

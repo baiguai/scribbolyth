@@ -1,1 +1,4 @@
-Extends the block selection to the last position in the row the cursor is currently on.
+Extend block selection to end of line.
+
+In VISUAL BLOCK mode, `$` widens the rectangular selection to each line's end.
+This is useful when lines have different lengths.

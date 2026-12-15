@@ -1,0 +1,7 @@
+Show the key binding/help dialog.
+
+Command line:
+:?
+
+The help dialog lists bindings from commands.conf. Press Enter on a binding to view its detailed help
+(from config/commands_detail/), and press Esc to close the detail view or the dialog.

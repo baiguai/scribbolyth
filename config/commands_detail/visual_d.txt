@@ -1,0 +1,4 @@
+Delete the current visual selection.
+
+Removes the selected character range from the node text.
+Use `y` instead if you want to copy before deleting.

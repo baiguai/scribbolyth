@@ -1,1 +1,6 @@
-Once you have searched the current node's contents, this will move the cursor to the previous matching text if any.
+Jump to the previous search match in the current node.
+
+After a search (`/`, `*`, or similar), moves the cursor to the previous match.
+
+Related:
+- `n` jumps to the next match.

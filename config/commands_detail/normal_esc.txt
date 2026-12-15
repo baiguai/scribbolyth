@@ -1,1 +1,4 @@
-Switches to TREE mode.
+Return to TREE mode.
+
+Leaves NORMAL mode and moves focus back to the tree view.
+Use this when you are done editing/navigating note text and want to select another node.

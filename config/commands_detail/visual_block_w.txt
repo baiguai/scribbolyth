@@ -1,3 +1,5 @@
-Extends the block selection to the next word, words are identified by the spaces that surround them.
+Move block edge to the next word.
+
+Extends/moves the rectangular selection to the next word boundary.
 
 [count] [key binding] - repeats the action.

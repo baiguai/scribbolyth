@@ -1,1 +1,4 @@
-Cancels VISUAL BLOCK mode and applies the changes that were made.
+Exit VISUAL BLOCK mode.
+
+Cancels the block selection and returns to NORMAL mode.
+Any pending block insert/append changes are applied as part of the block edit workflow.

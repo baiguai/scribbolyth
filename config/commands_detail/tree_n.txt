@@ -1,1 +1,7 @@
-Not implemented.
+Jump to the next search match.
+
+After performing a tree search (`/`), `n` moves selection to the next matching node.
+
+Notes:
+- If there is no active search/matches, there is nothing to jump to.
+- Use `/` to start a search.

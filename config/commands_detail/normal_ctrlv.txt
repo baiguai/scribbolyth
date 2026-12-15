@@ -1,1 +1,11 @@
-Enters VISUAL BLOCK mode, allowing you to make 'block' selections within the current node's contents.
+Enter VISUAL BLOCK (column) selection mode.
+
+Starts a rectangular/block selection. Movements adjust the block bounds.
+Useful for editing columns across multiple lines.
+
+Common actions:
+- `I` insert at block start
+- `A` insert at block end
+- `d`/`x` delete block
+- `y` copy block, `p` paste
+- `Esc` applies/cancels block changes per mode behavior

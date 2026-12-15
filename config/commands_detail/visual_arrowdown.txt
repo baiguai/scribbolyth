@@ -1,0 +1,3 @@
+Extend the character selection downward by one line.
+
+Arrow-key equivalent of `j` in VISUAL mode.

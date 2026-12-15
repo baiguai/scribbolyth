@@ -1,1 +1,10 @@
-Enters VISUAL LINE mode, allowing you to select entire lines of text within the current node's contents.
+Enter VISUAL LINE selection mode.
+
+Starts line-wise selection. Movement extends the selection by whole lines.
+Useful for deleting, yanking, indenting, or reformatting blocks of lines.
+
+Common actions:
+- `y` copy lines
+- `D` delete selected lines
+- `>` / `<` indent/outdent
+- `*` / `#` add bullets/numbers

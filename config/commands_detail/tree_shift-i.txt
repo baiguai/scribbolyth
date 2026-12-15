@@ -1,1 +1,8 @@
-Switches to the INSERT mode, this is where standard typing content into a node is done.
+Enter INSERT mode from TREE mode.
+
+Switches focus to the editor and places it in INSERT mode so you can type into the selected node's content.
+If no node is selected/available, behavior depends on the current editor state.
+
+Related:
+- `i` enters NORMAL mode.
+- `Esc` (from NORMAL mode) returns to TREE mode.

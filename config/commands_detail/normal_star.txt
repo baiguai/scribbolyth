@@ -1,1 +1,8 @@
-Searches within the current node's contents, for the word that the cursor is currently positioned within.
+Search for the word under the cursor.
+
+Finds occurrences of the current word in the active node's text and jumps to matches.
+This is a quick way to search without typing a query.
+
+Related:
+- `n` / `N` navigate matches
+- `/` opens manual search

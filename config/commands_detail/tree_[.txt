@@ -1,3 +1,7 @@
-Narrows the tree panel. And this persists so when you open the file again, that width is restored.
+Narrow the tree pane.
+
+Decreases the tree panel width.
 
 [count] [key binding] - repeats the action.
+
+The width is persisted so it is restored when the file is reopened.

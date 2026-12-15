@@ -1,5 +1,9 @@
-Entering:
+Show recent files (force-open mode).
 
+Command line:
 :O!
 
-in the command input, displaying it using the : key binding will display the recent files dialog and will open a recent file even if there are unsaved changes.
+Opens the recents dialog and allows opening a selected file even when the current document has
+unsaved changes.
+
+Use with care: unsaved changes in the current document will be discarded when a recent file is opened.

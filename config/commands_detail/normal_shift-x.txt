@@ -1,1 +1,6 @@
-Displays a dialog showing any broken inter-document links that exist within it.
+Show broken inter-document links.
+
+Command line: `:brklinks`
+
+Lists node links in the current document that point to missing node titles.
+Use this to clean up stale links after renaming or deleting nodes.

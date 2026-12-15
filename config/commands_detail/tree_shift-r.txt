@@ -1,1 +1,10 @@
-Renames the currently selected node, utilizing the command input. If no node is selected this has no effect.
+Rename the currently selected node.
+
+Command line: `:rename <name>` (prompted)
+
+Opens the command line prefilled with `:rename ` so you can enter a new name.
+The selected node's title is updated; its contents and children are preserved.
+
+Notes:
+- A node must be selected.
+- You can also run `:rename <name>` directly from the command line.

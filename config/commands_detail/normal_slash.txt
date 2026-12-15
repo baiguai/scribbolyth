@@ -1,1 +1,10 @@
-This key binding allows you to search within the contents of the currently selected node.
+Search within the current node's text.
+
+Opens the in-document search prompt (`/`).
+Type a pattern and press Enter to find matches in the current node content.
+
+Related:
+- `n` next match
+- `N` previous match
+- `*` search word under cursor
+- `:noh` clear search highlight

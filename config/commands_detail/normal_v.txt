@@ -1,1 +1,10 @@
-Enters VISUAL mode, allowing you to select text within the current node's contents.
+Enter VISUAL (character) selection mode.
+
+Starts character-wise selection from the current cursor position.
+Use movement keys (`h/j/k/l`, `w`, `e`, `b`, etc.) to extend the selection.
+
+Common actions in VISUAL mode:
+- `y` copy selection
+- `d` / `x` delete/cut selection
+- `p` paste over selection
+- `Esc` cancel

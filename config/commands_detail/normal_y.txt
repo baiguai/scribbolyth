@@ -1,1 +1,7 @@
-Using this key binding allows you to copy an entire line of text without the need to select it.
+Yank (copy) the current line.
+
+Copies the current line to the clipboard/yank buffer without deleting it.
+Paste it with `p`.
+
+Tip:
+For copying a specific range, use VISUAL mode (`v`) and then `y`.

@@ -1,0 +1,4 @@
+Paste the clipboard contents at the cursor while in INSERT mode.
+
+This inserts clipboard text directly into the current node without leaving INSERT mode.
+For NORMAL mode paste behavior, use `p` in NORMAL mode.

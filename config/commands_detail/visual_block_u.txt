@@ -1,0 +1,4 @@
+Convert the selected block text to lower case.
+
+Applies to every character in the rectangular VISUAL BLOCK selection.
+Use `U` for uppercase.

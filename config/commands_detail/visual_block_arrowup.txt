@@ -1,0 +1,3 @@
+Extend the block selection upward by one line.
+
+Arrow-key equivalent of `k` in VISUAL BLOCK mode.

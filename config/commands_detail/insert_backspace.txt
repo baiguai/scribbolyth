@@ -1,0 +1,4 @@
+Delete the character before the cursor while in INSERT mode.
+
+Use this to correct text as you type. If there is no character before the cursor on the line,
+the edit follows the editor's normal backspace behavior.

@@ -1,3 +1,7 @@
-Extends the selection to the previous word, words are identified by the spaces that surround them.
+Extend selection to the previous word start.
+
+Words are identified by whitespace boundaries.
 
 [count] [key binding] - repeats the action.
+
+Related: `w` (next word), `e` (word end).

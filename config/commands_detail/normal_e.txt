@@ -1,1 +1,9 @@
-Moves the cursor to the end of the word, so just before the next encountered space.
+Move cursor to the end of the current/next word.
+
+`e` advances to the word end, which is useful for selecting or editing up to word boundaries.
+
+[count] [key binding] - repeats the action.
+
+Related:
+- `w` moves to next word start.
+- `b` moves to previous word start.

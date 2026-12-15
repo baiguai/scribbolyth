@@ -1,1 +1,10 @@
-Displays the links dialog. Links can either be opened, using Enter, or copied to the clipboard, using 'y'.
+Open the links dialog for the current node.
+
+Command line: `:links`
+
+Shows links detected in the selected node's content. From the dialog you can open a link (Enter)
+or copy it, depending on the dialog's controls.
+
+Link types may include:
+- Inter-document node links like `_Node Title_`
+- External URLs

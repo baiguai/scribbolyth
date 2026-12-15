@@ -1,2 +1,6 @@
-Adds the currently selected node to the bookmarks list.
-These are node-level bookmarks, they simply select the node.
+Bookmark the currently selected node.
+
+Adds the selected node to bookmarks so it can be jumped to later via the bookmarks dialog.
+
+Related:
+- `` ` `` opens bookmarks.

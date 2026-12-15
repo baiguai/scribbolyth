@@ -1,0 +1,3 @@
+Extend the character selection upward by one line.
+
+Arrow-key equivalent of `k` in VISUAL mode.

@@ -1,1 +1,8 @@
-Expand all of the nodes within the tree that contain child nodes, recursively.
+Expand all nodes in the entire tree.
+
+Recursively expands every node that has children so the full outline is visible.
+Useful when you want a complete view or before searching/browsing structure.
+
+Related:
+- `C` collapses all nodes.
+- `e` expands only the current branch.

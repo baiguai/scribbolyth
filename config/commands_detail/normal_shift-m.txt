@@ -1,2 +1,8 @@
-Bookmarks the currently selected node AND the line that the cursor is currently positioned on.
-This will select the node and move the cursor to the stored line value.
+Bookmark the node and current line.
+
+Creates a line-specific bookmark for the current node at the cursor's line.
+This lets you jump back not just to the node, but to the exact line.
+
+Related:
+- `m` bookmarks the node only.
+- `` ` `` opens the bookmarks dialog.

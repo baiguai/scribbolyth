@@ -1,1 +1,7 @@
-Enters INSERT mode with the cursor placed after the current location in the node's contents.
+Enter INSERT mode after the cursor.
+
+Switches from NORMAL mode to INSERT mode one position after the cursor.
+Useful when you want to append text at the cursor location.
+
+Related:
+- `i` enters INSERT mode before the cursor.

@@ -1,3 +1,10 @@
-Deletes the word the cursor is currently positioned within, but does NOT include the spaces that follow the word.
+Delete to the end of the word.
+
+Deletes from the cursor to the end of the current word. Unlike `d w`, this does not include
+trailing whitespace after the word.
 
 [count] [key binding] - repeats the action.
+
+Related:
+- `d w` deletes to start of next word (includes trailing space).
+- `d b` deletes backward to previous word.

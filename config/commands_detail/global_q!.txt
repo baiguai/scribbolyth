@@ -1,0 +1,7 @@
+Force quit Scribbolyth, discarding unsaved changes.
+
+Command line:
+:q!
+
+This exits immediately without saving the current document.
+Use plain `:q` when you want the normal quit behavior.
