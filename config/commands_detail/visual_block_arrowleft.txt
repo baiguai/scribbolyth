@@ -1,0 +1,4 @@
+Move the block selection's left edge one column to the left.
+
+This narrows/extends the rectangular selection horizontally.
+Arrow-key equivalent of `h` in VISUAL BLOCK mode.

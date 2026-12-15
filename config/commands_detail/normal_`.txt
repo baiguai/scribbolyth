@@ -1,1 +1,10 @@
-Displays the bookmarks dialog. You can navigate among the bookmarks and Enter will select the bookmark you have highlighted. Escape will simply hide this dialog.
+Open the bookmarks dialog.
+
+Command line: `:bookmarks`
+
+Shows saved bookmarks. Navigate with `j`/`k` (or arrows), press Enter to jump, and Esc to close.
+Press `D` in the dialog to remove the selected bookmark.
+
+Related:
+- `m` bookmarks the current node.
+- `M` bookmarks the node under cursor (NORMAL mode binding).

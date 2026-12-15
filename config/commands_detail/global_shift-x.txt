@@ -1,5 +1,12 @@
-The current file can be exported as a stand alone Scribboleth .html file using the command input using :X (note that it is capitalized).
+Export the current document to a standalone HTML file.
 
-Note:
-In the file browser, directories can be bookmarked using: m
-To access bookmarked directories use: `
+Command line:
+:X <path>
+
+Exports the full document as a standalone HTML file (Scribboleth-style export).
+
+If a directory path is used, the export prompt/browser helps you pick a destination filename.
+
+Related:
+- `:x` exports as Scribbolyth format.
+- `:U` imports an HTML file.

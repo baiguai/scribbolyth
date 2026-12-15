@@ -1,1 +1,6 @@
-Hides the tree panel to give the editor the full width, or shows it again. The selected node and the tree width are kept.
+Toggle tree panel visibility.
+
+Hides or shows the tree pane to give the editor more horizontal space.
+When hidden, you can still work in the editor; toggle again to bring the tree back.
+
+This is useful on small terminals or when focusing on note content.

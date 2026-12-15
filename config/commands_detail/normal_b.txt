@@ -1,3 +1,10 @@
-Moves the cursor to the beginning of the previous word, as identified by the spaces that surround it.
+Move the cursor to the beginning of the previous word.
+
+Words are identified by whitespace boundaries.
 
 [count] [key binding] - repeats the action.
+
+Related:
+- `w` moves to next word start.
+- `e` moves to word end.
+- `d b` deletes back to previous word.

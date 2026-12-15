@@ -1,5 +1,12 @@
-Renaming a node can be done using the command input:
+Rename the currently selected node.
 
-:rename
+Command line:
+:rename <name>
 
-or using the key binding R (which will display the command input and populate it with :rename).
+Renames the selected tree node to `<name>`.
+
+Example:
+:rename Project Notes
+
+Related:
+- TREE mode `R` opens the command line prefilled with `:rename `.

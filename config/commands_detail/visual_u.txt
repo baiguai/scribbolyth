@@ -1,0 +1,4 @@
+Convert the selected text to lower case.
+
+Applies to the current VISUAL selection in the active node.
+Use `U` for the uppercase equivalent.

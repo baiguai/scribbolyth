@@ -1,3 +1,13 @@
-Deletes the entire line of text that is under the cursor.
+Delete the current line.
 
-[count] [key binding] - repeats the action.
+Removes the entire line the cursor is on.
+
+[count] [key binding] - repeats the action (deletes multiple lines).
+
+Examples:
+- `d d` deletes 1 line.
+- `3 d d` deletes 3 lines.
+
+Related:
+- `D` deletes from cursor to end of line.
+- `y` yanks (copies) a line without deleting.

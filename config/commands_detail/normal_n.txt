@@ -1,1 +1,5 @@
-Once you have searched the current node's contents, this will move the cursor to the next matching text if any.
+Jump to the next search match in the current node.
+
+After a search (`/`, `*`, or similar), moves the cursor to the next match.
+
+If no search is active, there is no match to navigate to.

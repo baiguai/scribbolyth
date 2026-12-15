@@ -1,0 +1,4 @@
+Insert a tab character at the cursor while in INSERT mode.
+
+Useful for indenting text or aligning content manually.
+For block/line indentation workflows, see VISUAL mode `>` and `<`.

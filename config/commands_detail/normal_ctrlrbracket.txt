@@ -1,1 +1,14 @@
-This key binding allows you to insert an inter-document link using a search dialog.
+Insert an inter-document link at the cursor.
+
+Opens a node search/picker and inserts a link to the selected node title in the current text.
+Links use the Scribbolyth node-link format: `_Node Title_`.
+
+Usage:
+1. Place cursor where the link should be inserted.
+2. Press `Ctrl+]`.
+3. Search/select the target node.
+4. Confirm to insert the link.
+
+Related:
+- `Ctrl+l` follows the link under the cursor.
+- `#` opens the links dialog.

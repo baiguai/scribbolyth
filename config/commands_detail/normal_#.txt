@@ -1,1 +1,10 @@
-Displays the links dialog. Links can either be opened, using Enter, or copied to the clipboard, using 'y'.
+Open the links dialog.
+
+Command line: `:links`
+
+Displays links found in the current node. You can select a link and press Enter to open/follow it,
+or use the dialog's copy action where supported.
+
+Related:
+- `Ctrl+]` inserts a node link.
+- `Ctrl+l` follows the link under cursor.

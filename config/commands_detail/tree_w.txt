@@ -1,2 +1,7 @@
-Saves the current document, or if it hasn't been saved yet, does a save as.
-This can be done using a key binding or from within the command input.
+Save the current document.
+
+Saves the currently open file. If the document has no filename yet, the save-as flow is used.
+
+Related:
+- `S` save as (`:saveas` prompt).
+- `:w` command.

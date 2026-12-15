@@ -1,1 +1,8 @@
-Pastes the clipboard contents where the cursor is currently located within the current node's contents.
+Paste clipboard/yanked text at the cursor.
+
+Pastes the most recently yanked/cut text into the current node.
+In VISUAL mode, `p` replaces the selection instead.
+
+Related:
+- `y` yanks a line
+- `d d` deletes a line (also affects yank/clipboard behavior)

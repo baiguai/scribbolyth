@@ -1,0 +1,3 @@
+Move the cursor to the start of the current line.
+
+Home-key equivalent of `0` in NORMAL mode.

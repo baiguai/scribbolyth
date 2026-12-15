@@ -1,5 +1,16 @@
-In the command input use:
+Replace text in the current node or selection.
 
-:replace
+Command line:
+:replace <old>/<new>
 
-to replace text within the current node's contents. Enter the existing text, followed by '/' then the text to replace it with.
+Replaces occurrences of `<old>` with `<new>`.
+
+Behavior:
+- In NORMAL/TREE context, applies to the current node's text (editor content).
+- In VISUAL/VISUAL BLOCK context, replacement is scoped to the selection.
+
+Example:
+:replace foo/bar
+
+Tip:
+Use the `R` binding in NORMAL/VISUAL modes to prefill the command line.

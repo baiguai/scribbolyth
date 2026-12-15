@@ -1,3 +1,9 @@
-This key binding moves the cursor to the next word, words are identified by the spaces that surround them.
+Move cursor to the start of the next word.
+
+Words are identified by whitespace boundaries.
 
 [count] [key binding] - repeats the action.
+
+Related:
+- `e` moves to word end.
+- `b` moves to previous word start.

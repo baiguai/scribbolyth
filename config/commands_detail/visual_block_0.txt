@@ -1,1 +1,4 @@
-Extends the block selection to the first position in the row the cursor is currently on.
+Move block selection edge to start of line (column 0).
+
+In VISUAL BLOCK mode, `0` sets the horizontal edge to the beginning of the line.
+Use this to quickly select from column 0 to the cursor/block edge.

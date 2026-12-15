@@ -1,0 +1,4 @@
+Insert a new line at the cursor position.
+
+Press Enter in INSERT mode to split the current line and continue typing on the new line.
+To return to NORMAL mode, press `Esc`.

@@ -1,0 +1,4 @@
+Paste the clipboard contents over the current visual selection.
+
+The selected text is replaced by the pasted clipboard text.
+This is useful for quickly substituting a highlighted range.

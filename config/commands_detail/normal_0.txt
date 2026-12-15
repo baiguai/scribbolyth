@@ -1,1 +1,7 @@
-Moves the cursor to the start of the currently selected line within the current node's contents.
+Move cursor to the start of the current line.
+
+Jumps to column 0 of the line the cursor is on.
+
+Related:
+- `$` moves to end of line.
+- `Home` also moves to line start.

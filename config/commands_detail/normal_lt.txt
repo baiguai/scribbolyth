@@ -1,2 +1,6 @@
-Displays the history dialog. These are the historical list of recently viewed nodes.
-Note that empty nodes are not added to this list.
+Open the history dialog.
+
+Shows the list of recently viewed nodes so you can jump back to previous locations.
+Navigate the list and press Enter to open a node.
+
+This is useful when you have followed links or moved around and want to return quickly.

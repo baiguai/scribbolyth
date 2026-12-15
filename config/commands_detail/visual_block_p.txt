@@ -1,0 +1,4 @@
+Paste clipboard contents over the selected block.
+
+Replaces the current rectangular selection with pasted content.
+Useful for block-wise replacement or insertion of columnar text.

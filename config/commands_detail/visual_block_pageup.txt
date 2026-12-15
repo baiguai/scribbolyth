@@ -1,0 +1,5 @@
+Extend the block (column) selection upward by 10 lines.
+
+Use for faster vertical block selection in long notes.
+
+[count] [key binding] - repeats the action.

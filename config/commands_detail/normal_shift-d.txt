@@ -1,1 +1,7 @@
-Deletes all of the text from where the cursor is to the end of that line of text.
+Delete from cursor to end of line.
+
+Removes text from the current cursor position through the end of the line.
+The line itself remains (unless the cursor is at the line start and the line becomes empty by edit rules).
+
+Related:
+- `d d` deletes the whole line.

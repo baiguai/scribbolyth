@@ -1,1 +1,6 @@
-Extends the block selection to the last position in the last row of the current node's contents.
+Extend block selection to the end of the document.
+
+Moves the block selection boundary to the last row of the current node's content.
+
+Related:
+- `g g` extends block selection to the start of the document.

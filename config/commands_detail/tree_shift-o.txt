@@ -1,2 +1,8 @@
-Displays the recently opened / saved as files. Scribbolyth does not have a 'tabs' feature, however this dialog is designed to behave in a somewhat similar manner
-See also the 'g t' key binding.
+Open the recent files dialog.
+
+Shows recently opened/saved documents for quick switching (similar to tabs).
+Select a file and press Enter to open it.
+
+Related:
+- `o` opens file prompt.
+- `g t` toggles previous file.

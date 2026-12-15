@@ -1,3 +1,9 @@
-Deletes all the text from where the cursor is back to the start of the word it is positioned within, as identified by the spaces that surround the word.
+Delete backward to the start of the previous word.
+
+Deletes text from the cursor back to the beginning of the previous word, as delimited by whitespace.
 
 [count] [key binding] - repeats the action.
+
+Related:
+- `d w` deletes forward to next word.
+- `d e` deletes to word end.

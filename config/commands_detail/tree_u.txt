@@ -1,2 +1,7 @@
-The undo dialog can be accessed from TREE mode, but be aware, if you navigate to a different node, the undo history is forgotten.
-It only persists while the node remains the currently selected node.
+Undo the last change (tree/editor context).
+
+Opens/executes undo behavior for recent changes.
+
+Notes:
+- Undo history is scoped; switching to a different node may clear or separate undo history.
+- Use with awareness when moving between nodes.

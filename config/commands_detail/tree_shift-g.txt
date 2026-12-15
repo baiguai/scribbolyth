@@ -1,1 +1,7 @@
-Moves the node selection to the bottom-most node within the tree.
+Jump to the last node in the tree.
+
+In TREE mode, `G` moves the selection to the bottom-most node in the visible tree structure.
+This is useful for quickly reaching the end of a large outline.
+
+Related:
+- `g g` jumps to the first node.

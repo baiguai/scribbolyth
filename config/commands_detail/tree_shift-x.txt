@@ -1,1 +1,9 @@
-The broken links that are shown in this dialog are inter-document links, not external URLs.
+Show broken inter-document links.
+
+Command line: `:brklinks`
+
+Scans the document for node links (e.g. `_Title_`) that do not resolve to an existing node title.
+The dialog lists broken links so you can fix renamed or missing targets.
+
+Notes:
+- This reports inter-document (node) links, not external web URLs.

@@ -1,0 +1,4 @@
+Delete the lines covered by the current visual selection.
+
+This is a line-oriented delete for VISUAL mode: every line touched by the selection is removed.
+Use `d` when you want to delete only the selected character range.

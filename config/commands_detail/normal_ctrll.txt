@@ -1,1 +1,8 @@
-Place the cursor within a link in the current node's contents. Then press this key combination to navigate to that link.
+Follow the inter-document link under the cursor.
+
+When the cursor is on a node link like `_Node Title_`, this jumps to the linked node.
+
+Notes:
+- The link target must match an existing node title.
+- Use `Ctrl+]` to insert/create a link.
+- Use `X` (`:brklinks`) to find broken links.

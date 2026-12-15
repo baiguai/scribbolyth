@@ -1,0 +1,7 @@
+Quit Scribbolyth.
+
+Command line:
+:q
+
+If there are unsaved changes, quit may be blocked to prevent data loss.
+Use `:q!` to force quit and discard unsaved changes.

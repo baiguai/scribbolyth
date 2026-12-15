@@ -1,1 +1,4 @@
-Switch to NORMAL mode.
+Cancel visual selection and return to NORMAL mode.
+
+Leaves VISUAL mode without applying a selection action.
+Use this when you want to stop selecting text.
