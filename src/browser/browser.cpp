@@ -169,6 +169,7 @@ namespace scribbolyth::browser
             if (IsSyntheticEvent(event)) return false;
 
             if (filter_active_) return OnFilterEvent(event);
+            if (bookmark_filter_active_) return OnBookmarkFilterEvent(event);
             if (bookmarks_active_) return OnBookmarksEvent(event);
 
             if (event.is_character() && event.character() == "`")
@@ -385,10 +386,25 @@ namespace scribbolyth::browser
 
             const std::size_t row_width = static_cast<std::size_t>(content_width_ + 2);
 
-            const int bookmark_total = static_cast<int>(state_->bookmarked_dirs.size());
+            // Compute filtered bookmark view.
+            bookmark_visible_.clear();
+            {
+                const std::string needle = Lower(bookmark_filter_);
+                for (std::size_t i = 0; i < state_->bookmarked_dirs.size(); ++i)
+                {
+                    if (needle.empty()
+                        || Lower(state_->bookmarked_dirs[i]).find(needle) != std::string::npos)
+                    {
+                        bookmark_visible_.push_back(i);
+                    }
+                }
+            }
+            const int bookmark_total = static_cast<int>(bookmark_visible_.size());
+            bookmark_selection_ = std::max(0, std::min(bookmark_selection_,
+                                                        std::max(0, bookmark_total - 1)));
             const int bookmark_sel = std::min(bookmark_selection_,
                                               std::max(0, bookmark_total - 1));
-            const int bookmark_top = ComputeTop(bookmark_sel, bookmark_total);
+            const int bookmark_top = ComputeBookmarkTop(bookmark_sel, bookmark_total);
             const int bookmark_count = std::min(kVisibleRows,
                                                 std::max(0, bookmark_total - bookmark_top));
             const std::size_t bookmark_width = static_cast<std::size_t>(dlg_width - 4);
@@ -414,18 +430,29 @@ namespace scribbolyth::browser
 
             if (bookmarks_active_)
             {
+                if (bookmark_filter_active_)
+                {
+                    rows.push_back(ftxui::text(
+                        PadRight(Tail("  / " + bookmark_filter_ + "_  ", content_width_ + 2),
+                                 content_width_ + 2))
+                                   | ftxui::inverted);
+                }
                 if (bookmark_total == 0)
                 {
                     rows.push_back(ftxui::text(
-                        PadRight("  (no bookmarked directories)", row_width)) | ftxui::dim);
+                        PadRight(bookmark_filter_.empty() ? "  (no bookmarked directories)"
+                                                          : "  (no matches)",
+                                 row_width)) | ftxui::dim);
                 }
                 else
                 {
                     for (int i = 0; i < bookmark_count; ++i)
                     {
                         const int index = bookmark_top + i;
+                        const std::size_t real =
+                            bookmark_visible_[static_cast<std::size_t>(index)];
                         const std::string& path =
-                            state_->bookmarked_dirs[static_cast<std::size_t>(index)];
+                            state_->bookmarked_dirs[real];
                         ftxui::Element row = ftxui::text(
                             " " + PadRight(Tail(path, bookmark_width), bookmark_width) + " ");
                         if (index == bookmark_sel) row = row | ftxui::inverted;
@@ -469,14 +496,21 @@ namespace scribbolyth::browser
                 "    Esc clear  j/k move  h up  l enter  m bookmark  Enter pick  / filter  ";
             const std::string help_type = "    type to filter  Enter keep  Esc clear  ";
             const std::string help_bookmarks =
-                "    j/k move  Enter open  D remove  Esc back  ";
+                "    j/k move  Enter open  D remove  / filter  Esc back  ";
+            const std::string help_bookmarks_filter =
+                "    type to filter  Enter keep  Esc clear  ";
 
             std::string footer;
             if (bookmarks_active_)
             {
                 footer = "  " + std::to_string(bookmark_total == 0 ? 0 : bookmark_sel + 1)
                          + "/" + std::to_string(bookmark_total);
-                footer += help_bookmarks;
+                if (!bookmark_filter_.empty())
+                {
+                    footer += " (of " + std::to_string(state_->bookmarked_dirs.size()) + ")";
+                }
+                if (bookmark_filter_active_) footer += help_bookmarks_filter;
+                else footer += help_bookmarks;
             }
             else
             {
@@ -575,7 +609,10 @@ namespace scribbolyth::browser
             filter_.clear();
             filter_active_ = false;
             bookmarks_active_ = false;
+            bookmark_filter_active_ = false;
+            bookmark_filter_.clear();
             bookmark_selection_ = 0;
+            bookmark_scroll_ = 0;
             state_->browser_command.clear();
             start_dir_.clear();
             needs_refresh_ = true;
@@ -590,7 +627,10 @@ namespace scribbolyth::browser
         void OpenBookmarks()
         {
             bookmarks_active_ = true;
+            bookmark_filter_active_ = false;
+            bookmark_filter_.clear();
             bookmark_selection_ = 0;
+            bookmark_scroll_ = 0;
             pending_g_ = false;
         }
         //!
@@ -622,22 +662,18 @@ namespace scribbolyth::browser
         */
         void RemoveSelectedBookmark()
         {
+            RecomputeBookmarkVisible();
             auto& dirs = state_->bookmarked_dirs;
-            if (dirs.empty()) return;
-            const int total = static_cast<int>(dirs.size());
+            if (dirs.empty() || bookmark_visible_.empty()) return;
+            const int total = static_cast<int>(bookmark_visible_.size());
             const int index = std::max(0, std::min(bookmark_selection_, total - 1));
-            const std::string removed = dirs[static_cast<std::size_t>(index)];
-            dirs.erase(dirs.begin() + index);
-            if (!dirs.empty())
-            {
-                bookmark_selection_ = std::max(0, std::min(bookmark_selection_,
-                                                         static_cast<int>(dirs.size()) - 1));
-            }
-            else
-            {
-                bookmark_selection_ = 0;
-            }
+            const std::size_t real = bookmark_visible_[static_cast<std::size_t>(index)];
+            const std::string removed = dirs[real];
+            dirs.erase(dirs.begin() + static_cast<std::ptrdiff_t>(real));
             PersistBookmarks();
+            RecomputeBookmarkVisible();
+            const int new_total = static_cast<int>(bookmark_visible_.size());
+            bookmark_selection_ = new_total == 0 ? 0 : std::max(0, std::min(index, new_total - 1));
             state_->status = "Removed bookmarked directory: " + removed;
         }
         //!
@@ -791,6 +827,34 @@ namespace scribbolyth::browser
         //!
 
         /*!
+            Clear the Bookmark Filter
+
+            !_method
+        */
+        void ClearBookmarkFilter()
+        {
+            bookmark_filter_.clear();
+            bookmark_filter_active_ = false;
+            bookmark_selection_ = 0;
+            bookmark_scroll_ = 0;
+        }
+        //!
+
+        void RecomputeBookmarkVisible()
+        {
+            bookmark_visible_.clear();
+            const std::string needle = Lower(bookmark_filter_);
+            for (std::size_t i = 0; i < state_->bookmarked_dirs.size(); ++i)
+            {
+                if (needle.empty()
+                    || Lower(state_->bookmarked_dirs[i]).find(needle) != std::string::npos)
+                {
+                    bookmark_visible_.push_back(i);
+                }
+            }
+        }
+
+        /*!
             Compute the Top
 
             !_method
@@ -809,6 +873,15 @@ namespace scribbolyth::browser
             //<<
         }
         //!
+
+        int ComputeBookmarkTop(int sel, int total) const
+        {
+            const int max_top = std::max(0, total - kVisibleRows);
+            int top = std::min(bookmark_scroll_, max_top);
+            if (sel < top) top = sel;
+            if (sel >= top + kVisibleRows) top = sel - kVisibleRows + 1;
+            return std::max(0, std::min(top, max_top));
+        }
 
         /*!
             Handle Filter Event
@@ -873,32 +946,113 @@ namespace scribbolyth::browser
         //!
 
         /*!
+            Handle Bookmark Filter Event
+
+            !_method
+        */
+        bool OnBookmarkFilterEvent(ftxui::Event event)
+        {
+            RecomputeBookmarkVisible();
+            if (event == ftxui::Event::Escape)
+            {
+                ClearBookmarkFilter();
+                return true;
+            }
+            if (event == ftxui::Event::Return)
+            {
+                // Select the highlighted bookmarked directory.
+                RecomputeBookmarkVisible();
+                const int total = static_cast<int>(bookmark_visible_.size());
+                if (total == 0)
+                {
+                    bookmark_filter_active_ = false;
+                    return true;
+                }
+                const int index = std::max(0, std::min(bookmark_selection_, total - 1));
+                const std::size_t real = bookmark_visible_[static_cast<std::size_t>(index)];
+                SetDir(state_->bookmarked_dirs[real]);
+                ClearFilter();
+                bookmarks_active_ = false;
+                bookmark_filter_active_ = false;
+                bookmark_filter_.clear();
+                bookmark_selection_ = 0;
+                bookmark_scroll_ = 0;
+                return true;
+            }
+            if (event == ftxui::Event::ArrowDown)
+            {
+                const int total = static_cast<int>(bookmark_visible_.size());
+                if (total > 0) bookmark_selection_ = std::max(0, std::min(total - 1, bookmark_selection_ + 1));
+                return true;
+            }
+            if (event == ftxui::Event::ArrowUp)
+            {
+                bookmark_selection_ = std::max(0, bookmark_selection_ - 1);
+                return true;
+            }
+            if (event == ftxui::Event::Backspace)
+            {
+                if (!bookmark_filter_.empty()) bookmark_filter_.pop_back();
+                bookmark_selection_ = 0;
+                bookmark_scroll_ = 0;
+                return true;
+            }
+            if (event.is_character())
+            {
+                bookmark_filter_ += event.character();
+                bookmark_selection_ = 0;
+                bookmark_scroll_ = 0;
+                return true;
+            }
+            return true;
+        }
+        //!
+
+        /*!
             Handle Bookmark List Event
 
             !_method
         */
         bool OnBookmarksEvent(ftxui::Event event)
         {
+            RecomputeBookmarkVisible();
             if (event == ftxui::Event::Escape)
             {
                 //>>
+                if (!bookmark_filter_.empty())
+                {
+                    ClearBookmarkFilter();
+                    return true;
+                }
                 bookmarks_active_ = false;
                 bookmark_selection_ = 0;
+                bookmark_scroll_ = 0;
                 pending_g_ = false;
                 return true;
                 //<<
             }
 
+            if (event.is_character() && event.character() == "/")
+            {
+                bookmark_filter_active_ = true;
+                pending_g_ = false;
+                return true;
+            }
+
             if (event == ftxui::Event::Return)
             {
                 //>>
-                const int total = static_cast<int>(state_->bookmarked_dirs.size());
+                const int total = static_cast<int>(bookmark_visible_.size());
                 if (total == 0) return true;
                 const int index = std::max(0, std::min(bookmark_selection_, total - 1));
-                SetDir(state_->bookmarked_dirs[static_cast<std::size_t>(index)]);
+                const std::size_t real = bookmark_visible_[static_cast<std::size_t>(index)];
+                SetDir(state_->bookmarked_dirs[real]);
                 ClearFilter();
                 bookmarks_active_ = false;
+                bookmark_filter_active_ = false;
+                bookmark_filter_.clear();
                 bookmark_selection_ = 0;
+                bookmark_scroll_ = 0;
                 return true;
                 //<<
             }
@@ -923,7 +1077,7 @@ namespace scribbolyth::browser
                 || (event.is_character() && event.character() == "j"))
             {
                 //>>
-                const int total = static_cast<int>(state_->bookmarked_dirs.size());
+                const int total = static_cast<int>(bookmark_visible_.size());
                 if (total > 0)
                 {
                     bookmark_selection_ =
@@ -963,7 +1117,7 @@ namespace scribbolyth::browser
             if (event.is_character() && event.character() == "G")
             {
                 //>>
-                const int total = static_cast<int>(state_->bookmarked_dirs.size());
+                const int total = static_cast<int>(bookmark_visible_.size());
                 bookmark_selection_ = std::max(0, total - 1);
                 pending_g_ = false;
                 return true;
@@ -1100,7 +1254,11 @@ namespace scribbolyth::browser
         std::string last_filter_;
         bool filter_active_ = false;
         bool bookmarks_active_ = false;
+        bool bookmark_filter_active_ = false;
+        std::string bookmark_filter_;
+        std::vector<std::size_t> bookmark_visible_;
         int bookmark_selection_ = 0;
+        int bookmark_scroll_ = 0;
         int selection_ = 0;
         int scroll_ = 0;
         int content_width_ = 24;
