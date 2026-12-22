@@ -1561,13 +1561,11 @@ namespace scribbolyth::editor
                 for (const auto& row : table)
                 {
                     std::string out = "|";
-                    for (std::size_t i = 0; i < row.size(); ++i)
+                    for (std::size_t i = 0; i < widths.size(); ++i)
                     {
                         if (i != 0) out += "|";
-                        const std::string t = TrimBoth(row[i]);
-                        const int pad = (i < widths.size())
-                                            ? widths[i] - static_cast<int>(t.size())
-                                            : 0;
+                        const std::string t = (i < row.size()) ? TrimBoth(row[i]) : "";
+                        const int pad = widths[i] - static_cast<int>(t.size());
                         out += " " + t
                             + std::string(static_cast<std::size_t>(pad > 0 ? pad : 0), ' ')
                             + " ";
