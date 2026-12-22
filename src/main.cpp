@@ -64,6 +64,8 @@ using namespace ftxui;
     Key Codes
 
     Key codes are defined within the ./config/commands.conf file.
+
+    (see _Key Binding Translation_)
     */
 
     /*[/How To Guides/Edit a Specific Method]
@@ -97,7 +99,7 @@ using namespace ftxui;
         Scroll past is an interesting feature.
         See:
 
-        _Scroll Past Helper_
+        _Scroll Past Helper Class_
         _Render the Editor_
 
         It will calculate the height of the view port and insert enough blank

@@ -1013,7 +1013,7 @@
       {
         "id": "8b019cc8",
         "title": "Key Codes",
-        "content": "Key Codes\n\nKey codes are defined within the ./config/commands.conf file.",
+        "content": "Key Codes\n\nKey codes are defined within the ./config/commands.conf file.\n\n(see _Key Binding Translation_)",
         "children": [],
         "expanded": false
       }
@@ -1055,7 +1055,7 @@
           {
             "id": "1faf6a6d",
             "title": "Scroll Past",
-            "content": "Scroll Past\n\nScroll past is an interesting feature.\nSee:\n\n_Scroll Past Helper_\n_Render the Editor_\n\nIt will calculate the height of the view port and insert enough blank\nspaces to allow for scrolling so that the cursor remains in the middle\nof the screen. Without this the scrolling would stop as soon as the last\nline of text is scrolled into view.",
+            "content": "Scroll Past\n\nScroll past is an interesting feature.\nSee:\n\n_Scroll Past Helper Class_\n_Render the Editor_\n\nIt will calculate the height of the view port and insert enough blank\nspaces to allow for scrolling so that the cursor remains in the middle\nof the screen. Without this the scrolling would stop as soon as the last\nline of text is scrolled into view.",
             "children": [],
             "expanded": false
           },
@@ -5353,7 +5353,7 @@
               {
                 "id": "cb2d7c57",
                 "title": "Dialog Mode Enum",
-                "content": "Dialog Mode Enum\n\nHow the search dialog's Enter key behaves.\n\nenum class DialogMode\n{\n    Jump,          // Enter jumps to the selected node.\n    InsertLink,    // Enter inserts a _Title_ link at the editor cursor.\n    CreateResults, // Enter creates a new \"Search results: <query>\" node\n                   // holding one _Title_ link per matching node.\n};",
+                "content": "Dialog Mode Enum\n\nHow the search dialog's Enter key behaves.\n\nenum class DialogMode\n{\n    Jump,          // Enter jumps to the selected node.\n    InsertLink,    // Enter inserts a _Note Title_ link at the editor cursor.\n    CreateResults, // Enter creates a new \"Search results: <query>\" node\n                   // holding one _Note Title_ link per matching node.\n};",
                 "children": [],
                 "expanded": false
               },
@@ -6595,6 +6595,10 @@
                     { key: "u", mode: "VISUAL", description: "Convert to lowercase" },
                     { key: "*", mode: "VISUAL LINE", description: "Add bullet prefix to selected lines" },
                     { key: "#", mode: "VISUAL LINE", description: "Number selected lines" },
+                    { key: ">", mode: "VISUAL", description: "Indent selected lines" },
+                    { key: "<", mode: "VISUAL", description: "Outdent selected lines" },
+                    { key: ">", mode: "VISUAL LINE", description: "Indent selected lines" },
+                    { key: "<", mode: "VISUAL LINE", description: "Outdent selected lines" },
                     { key: "Control+#", mode: "VISUAL", description: "Order numbered list" },
                     { key: "Control+;", mode: "VISUAL", description: "Create/Update table" },
                     { key: "Escape", mode: "VISUAL BLOCK", description: "Exit to NORMAL mode" },
@@ -8585,6 +8589,14 @@
                                 return true;
                             }
                             break;
+                        case '>':
+                            applyVisualLineIndent(false);
+                            keyPerformed();
+                            return true;
+                        case '<':
+                            applyVisualLineIndent(true);
+                            keyPerformed();
+                            return true;
                         case 'd': // Delete selection
                             doVisualDelete(e);
                             return true;
@@ -11211,6 +11223,47 @@
                 editorArea.selectionEnd = start + convertedText.length;
                 syncFile();
                 exitVisualMode();
+            }
+
+            function applyVisualLineIndent(outdent) {
+                let start = Math.min(visual_start, visual_end);
+                let end = Math.max(visual_start, visual_end);
+
+                const text = editorArea.value;
+                start = text.lastIndexOf('\n', start - 1) + 1;
+                const lineEndPos = text.indexOf('\n', end);
+                end = lineEndPos === -1 ? text.length : lineEndPos;
+
+                const lines = text.slice(start, end).split('\n');
+                const indentUnit = "    ";
+                const repeat = Math.max(1, mode_repeat || 1);
+
+                const transformed = lines.map(line => {
+                    if (outdent) {
+                        let result = line;
+                        for (let i = 0; i < repeat; i++) {
+                            if (result.startsWith(indentUnit)) {
+                                result = result.slice(indentUnit.length);
+                            } else if (result.startsWith('\t')) {
+                                result = result.slice(1);
+                            } else {
+                                result = result.replace(/^ {1,4}/, '');
+                            }
+                        }
+                        return result;
+                    }
+                    return indentUnit.repeat(repeat) + line;
+                });
+
+                const result = transformed.join('\n');
+                recordUndoState();
+                editorArea.setRangeText(result, start, end, 'start');
+                editorArea.selectionStart = start;
+                editorArea.selectionEnd = start + result.length;
+                visual_start = start;
+                visual_end = Math.max(start, start + result.length - 1);
+                syncFile();
+                updateVisualSelection();
             }
 
             function applyVisualLinePrefix(type) {

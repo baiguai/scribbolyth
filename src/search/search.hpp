@@ -23,9 +23,9 @@ namespace scribbolyth::search
     enum class DialogMode
     {
         Jump,          // Enter jumps to the selected node.
-        InsertLink,    // Enter inserts a _Title_ link at the editor cursor.
+        InsertLink,    // Enter inserts a _Note Title_ link at the editor cursor.
         CreateResults, // Enter creates a new "Search results: <query>" node
-                       // holding one _Title_ link per matching node.
+                       // holding one _Note Title_ link per matching node.
     };
     //<<
     //!
